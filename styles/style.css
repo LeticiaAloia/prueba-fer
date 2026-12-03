@@ -1,0 +1,257 @@
+/* Fuente Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+/* Fuente Roboto */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* Reseteo */
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    background-color: #e6e6e6;
+}
+
+h1,
+h2,
+h3 {
+    font-family: "Roboto", sans-serif;
+}
+
+h1 {
+    font-size: 3rem;
+}
+
+h2 {
+    font-size: 2.5rem;
+}
+
+h3 {
+    font-size: 2rem;
+}
+
+/* Para el ancho máximo de todas las imágenes */
+img {
+    max-width: 100%;
+}
+
+header {
+    background-color: #40231d;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding-right: 2rem;
+}
+
+ul {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 1.3rem;
+
+    flex-wrap: wrap;
+}
+
+.logo {
+    width: 15rem;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    color: #e6e6e6;
+    text-decoration: none;
+    font-family: "Poppins", sans-serif;
+    font-size: 2rem;
+}
+
+main {
+    color: #40231d;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    margin-top: 3rem;
+}
+
+p {
+    font-family: "Poppins", sans-serif;
+}
+
+.destacado {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.sectionImpar {
+    background-color: #732a0f;
+    color: #e6e6e6;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 3rem;
+}
+
+.boton {
+    font-size: 1.7rem;
+    /* Propiedades de box-model */
+    /* Borde */
+    border: 2px #e6e6e6 solid;
+
+    /* Relleno de la caja, el aire entre el contenido y el borde */
+    padding: 2rem;
+
+    /* Espacio fuera del borde, hacia otros elementos */
+    margin: 2rem;
+}
+
+.sectionPar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin-top: 3rem;
+}
+
+.contenedorTarjetas {
+
+    /* Propiedades de flex */
+    /* Llamo propiedades  */
+    display: flex;
+
+    flex-direction: column;
+
+    /* Distribuye los elementos a lo largo del eje principal activo */
+    justify-content: space-evenly;
+
+    /* Distribuye los elementos sobre el eje secundario */
+    align-items: center;
+
+    /* Genera espacios flex */
+    gap: 2.5rem;
+
+    margin-top: 3rem;
+
+}
+
+.tarjeta {
+    width: 21rem;
+}
+
+/* Estilos galería */
+
+.contenedorGrilla {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, 1fr);
+    grid-template-areas:
+        "vertical"
+        "cuadro1"
+        "cuadro2"
+        "horizontal";
+    gap: 20px;
+    padding: 2rem;
+}
+
+.imagenUno {
+    grid-area: cuadro1;
+}
+
+.imagenDos {
+    grid-area: vertical;
+}
+
+.imagenTres {
+    grid-area: cuadro2;
+}
+
+.imagenCuatro {
+    grid-area: horizontal;
+}
+
+/* Estilos de footer */
+
+footer {
+    margin-top: 4rem;
+    background-color: #40231d;
+    color: #e6e6e6;
+    font-size: 2rem;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    padding: 1rem;
+}
+
+/* Media query tablet mobile first */
+
+@media (min-width:768px) {
+
+    .contenedorGrilla {
+
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+        grid-template-areas:
+            "vertical cuadro1"
+            "vertical cuadro2"
+            "horizontal horizontal";
+        gap: 20px;
+        padding: 2rem;
+        place-items: center;
+    }
+
+}
+
+/* Media query mobile-first */
+/* La escribo para escritorio, los estilos como se ven en escritorio */
+
+@media (min-width:1024px) {
+
+    header {
+        flex-direction: row;
+    }
+
+    ul {
+        flex-direction: row;
+    }
+
+    .contenedorTarjetas {
+        flex-direction: row;
+    }
+
+    /* Galería */
+    .contenedorGrilla {
+
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        grid-template-areas:
+            "vertical cuadro1 cuadro2"
+            "vertical horizontal horizontal";
+        gap: 20px;
+        padding: 2rem;
+        place-items: center;
+    }
+
+    /* Footer */
+    footer {
+        flex-direction: row;
+    }
+}
